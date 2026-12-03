@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noval — Personal Profile</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #f5f5f5;
+    position: relative;
+    isolation: isolate;
+}
+
+/* BACKGROUND MOTORSPORT */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(rgba(8,8,8,.82), rgba(8,8,8,.90)),
+        url("marc.png") left center / 34% 100% no-repeat,
+        url("lando.png") center center / 40% 100% no-repeat,
+        url("leklek.png") right center / 34% 100% no-repeat;
+    opacity: .75;
+}
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    border-bottom: 1px solid #333;
+    background: rgba(10,10,10,.65);
+    backdrop-filter: blur(8px);
+    animation: fadeDown .8s ease both;
+}
+
+nav h3 {
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+nav span {
+    color: #4d7cff;
+}
+
+nav a {
+    text-decoration: none;
+    color: #ccc;
+    margin-left: 25px;
+    font-size: 14px;
+    transition: .3s;
+    position: relative;
+}
+
+nav a:hover {
+    color: #4d7cff;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: #4d7cff;
+    left: 0;
+    bottom: -6px;
+    transition: .3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* HERO */
+.hero {
+    padding: 85px 8%;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 50px;
+    background: rgba(0,0,0,.18);
+}
+
+.tag {
+    color: #6d91ff;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.05;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    color: #4d7cff;
+}
+
+.hero p {
+    color: #ddd;
+    line-height: 1.8;
+    margin-top: 25px;
+    max-width: 450px;
+}
+
+/* PROFILE PHOTO NOVAL */
+.photo {
+    background: #252525;
+    padding: 15px;
+    transform: rotate(2deg);
+    border: 1px solid #444;
+    transition: .4s;
+}
+
+.photo:hover {
+    transform: rotate(0deg) scale(1.03);
+    box-shadow: 0 0 30px rgba(77,124,255,.2);
+}
+
+.photo img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+}
+
+/* GENERAL SECTION */
+.section {
+    padding: 60px 8%;
+    border-top: 1px solid #444;
+    background: rgba(10,10,10,.42);
+    backdrop-filter: blur(3px);
+}
+
+.section-title {
+    font-size: 13px;
+    color: #6d91ff;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+/* ABOUT */
+.about {
+    max-width: 750px;
+    font-size: 23px;
+    line-height: 1.7;
+    color: #eee;
+}
+
+/* BIODATA */
+.info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 50px;
+}
+
+.info-item {
+    padding: 22px 0;
+    border-bottom: 1px solid #444;
+    transition: .3s;
+}
+
+.info-item:hover {
+    padding-left: 12px;
+    border-bottom-color: #4d7cff;
+}
+
+.info-item small {
+    color: #aaa;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.info-item p {
+    font-size: 17px;
+    color: #fff;
+}
+
+/* SKILLS */
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skills span {
+    padding: 12px 20px;
+    border: 1px solid #555;
+    border-radius: 30px;
+    font-size: 14px;
+    color: #ddd;
+    transition: .3s;
+    cursor: default;
+    background: rgba(0,0,0,.35);
+}
+
+.skills span:hover {
+    background: #315fce;
+    border-color: #315fce;
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(49,95,206,.3);
+}
+
+/* PLAYLIST */
+.playlist {
+    background: rgba(25,25,25,.9);
+    padding: 25px;
+    border-left: 3px solid #4d7cff;
+    max-width: 500px;
+    transition: .4s;
+}
+
+.playlist:hover {
+    border-left-width: 6px;
+    background: #202020;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+.playlist p {
+    color: #ccc;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+/* SPOTIFY */
+.spotify-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.spotify-embed {
+    width: 100%;
+    min-width: 0;
+    height: 352px;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.spotify-embed iframe {
+    width: 100%;
+    height: 352px;
+    border: none;
+    border-radius: 12px;
+}
+
+.spotify-embed:hover {
+    box-shadow: 0 0 20px rgba(77,124,255,.15);
+}
+
+/* FOOTER */
+footer {
+    padding: 30px 8%;
+    background: rgba(5,5,5,.9);
+    color: #999;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+/* RACING PHOTOS LEFT AND RIGHT */
+.racing-side {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    gap: 12px;
+    padding: 10px 0;
+    opacity: .58;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.racing-side.left {
+    left: 1vw;
+}
+
+.racing-side.right {
+    right: 1vw;
+}
+
+.racing-side img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    min-height: 240px;
+    max-height: 240px;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+    border: 1px solid #555;
+    filter: saturate(1) contrast(1.05);
+    box-shadow: 0 12px 35px rgba(0,0,0,.5);
+    transition: .3s;
+}
+
+/* CONTENT ABOVE PHOTOS */
+body > nav,
+body > section,
+body > footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* ANIMATION */
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hero > div:first-child {
+    animation: fadeUp 1s ease both;
+}
+
+.photo {
+    animation: fadeIn 1.2s ease both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px) rotate(2deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) rotate(2deg);
+    }
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    .racing-side {
+        opacity: .20;
+        width: 110px;
+    }
+
+    .racing-side.left {
+        left: 3px;
+    }
+
+    .racing-side.right {
+        right: 3px;
+    }
+
+    .racing-side img {
+        height: 15vh;
+        min-height: 100px;
+    }
+}
+
+@media(max-width: 700px) {
+    nav {
+        padding: 20px 5%;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 12px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 55px 7%;
+    }
+
+    .photo {
+        max-width: 350px;
+    }
+
+    .info {
+        grid-template-columns: 1fr;
+    }
+
+    .about {
+        font-size: 19px;
+    }
+
+    .racing-side {
+        display: none;
+    }
+
+    body::before {
+        background:
+            linear-gradient(rgba(8,8,8,.84), rgba(8,8,8,.92)),
+            url("marc.png") center / cover no-repeat;
+        opacity: .4;
+    }
+
+    footer {
+        gap: 10px;
+        flex-direction: column;
+    }
+}
+
+/* ACCESSIBILITY */
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FOTO PEMBALAP KIRI -->
+<div class="racing-side left" aria-hidden="true">
+    <img src="lando.png" alt="">
+    <img src="leklek.png" alt="">
+    <img src="aboutyou2.png" alt="">
+    <img src="maxx.png" alt="">
+</div>
+
+<!-- FOTO PEMBALAP KANAN -->
+<div class="racing-side right" aria-hidden="true">
+    <img src="abouyou.png" alt="">
+    <img src="shitcar.png" alt="">
+    <img src="maxxcar.png" alt="">
+</div>
+
+<!-- NAVBAR -->
+<nav>
+    <h3>Hello<span> </span>Visitor's</h3>
+
+    <div>
+        <a href="#about">About</a>
+        <a href="#biodata">Biodata</a>
+        <a href="#skills">Skills</a>
+        <a href="#playlist">Playlist</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div>
+        <div class="tag">PERSONAL PROFILE</div>
+
+        <h1>
+            Hi, I'm<br>
+            Noval <span>Andriansyah</span>
+        </h1>
+
+        <p>
+            As a university student, I am passionate about
+            exploring the world of technology and expanding
+            my knowledge in the IT field. I have developed
+            skills and practical experience in Linux, computer
+            networking, and hardware troubleshooting. I enjoy
+            discovering new things, learning how technology
+            works, and improving my abilities through hands-on
+            experience and continuous learning.
+        </p>
+    </div>
+
+    <!-- FOTO NOVAL -->
+    <div class="photo">
+        <img src="Foto123.png"
+             alt="Foto Noval"
+             onerror="this.alt='GAMBAR GAGAL DIMUAT';">
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="section reveal" id="about">
+
+    <div class="section-title">ABOUT ME</div>
+
+    <p class="about">
+        I am a person who has a strong interest in
+        information technology and always enjoys exploring
+        new things that spark my curiosity. My journey
+        started with studying Computer Engineering and
+        Networking, and I continue to develop my knowledge
+        and skills in this field.
+
+        Besides technology, I am also passionate about motorsports,
+        especially Formula 1 (F1), 24 Hours of Le Mans, MotoGP,
+        and NASCAR. I also enjoy watching racing movies such
+        as Ford v Ferrari, Rush, Gran Turismo, Le Mans '66,
+        Cars 1, Cars 2, and Cars 3.
+    </p>
+
+</section>
+
+<!-- BIODATA -->
+<section class="section reveal" id="biodata">
+
+    <div class="section-title">PERSONAL INFORMATION</div>
+
+    <div class="info">
+
+        <div class="info-item">
+            <small>Full Name</small>
+            <p>Noval Andriansyah</p>
+        </div>
+
+        <div class="info-item">
+            <small>Birth Date</small>
+            <p>12 November 2008</p>
+        </div>
+
+        <div class="info-item">
+            <small>Education</small>
+            <p>University Muhammadiyah Prof Dr Hamka</p>
+        </div>
+
+        <div class="info-item">
+            <small>Previous School</small>
+            <p>SMK Sandikta</p>
+        </div>
+
+        <div class="info-item">
+            <small>Major</small>
+            <p>Teknik Informatika</p>
+        </div>
+
+        <div class="info-item">
+            <small>Interest</small>
+            <p>Computer & Technology</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+<section class="section reveal" id="skills">
+
+    <div class="section-title">Interests</div>
+
+    <div class="skills">
+        <span>Linux Debian</span>
+        <span>Computer Networking</span>
+        <span>HTML & CSS</span>
+        <span>C++</span>
+        <span>Mikrotik</span>
+        <span>Computer Hardware</span>
+    </div>
+
+</section>
+
+<!-- PLAYLIST -->
+<section class="section reveal" id="playlist">
+
+    <div class="section-title">Playlist</div>
+
+    <div class="playlist">
+
+        <h3>Semangat Hidup</h3>
+
+        <p>
+            bahkan jika suatu saat nanti,
+            aku tidak menemukan siapapun
+            dan tidak bersama siapapun yang
+            ingin ada bersamaku, aku ikhlas
+            tuhan, tapi tolong lapangkan lah
+            hati ini, dan hilangkan rasa kesedihan
+            serta sakit karena kesendirian itu,
+            hilangkan perasaan untuk mencintai
+            dan ingin di cintai oleh seseorang,
+            dan biarkan aku hidup tenang. dalam damai.
+        </p>
+
+    </div>
+
+    <div class="spotify-list">
+        <div class="spotify-embed" id="spotify1"></div>
+        <div class="spotify-embed" id="spotify2"></div>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© Noval Andriansyah</p>
+    <p>Personal Website.</p>
+</footer>
+
+<!-- SCROLL REVEAL -->
+<script>
+const revealElements = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+revealElements.forEach(element => {
+    observer.observe(element);
+});
+</script>
+
+<!-- SPOTIFY API -->
+<script>
+window.onSpotifyIframeApiReady = (IFrameAPI) => {
+
+    const element1 = document.getElementById("spotify1");
+    const element2 = document.getElementById("spotify2");
+
+    const options1 = {
+        width: "100%",
+        height: "352",
+        uri: "spotify:playlist:5Mjms5ezDPI6YQfiG5Pz04"
+    };
+
+    const options2 = {
+        width: "100%",
+        height: "352",
+        uri: "spotify:playlist:2yLuMdoU8J8HQzyagXscDN"
+    };
+
+    let controller1;
+    let controller2;
+    let switching = false;
+
+    IFrameAPI.createController(element1, options1, (controller) => {
+        controller1 = controller;
+
+        controller1.addListener("playback_update", (event) => {
+            if (
+                event.data.isPaused === false &&
+                controller2 &&
+                !switching
+            ) {
+                switching = true;
+                controller2.pause();
+
+                setTimeout(() => {
+                    switching = false;
+                }, 300);
+            }
+        });
+    });
+
+    IFrameAPI.createController(element2, options2, (controller) => {
+        controller2 = controller;
+
+        controller2.addListener("playback_update", (event) => {
+            if (
+                event.data.isPaused === false &&
+                controller1 &&
+                !switching
+            ) {
+                switching = true;
+                controller1.pause();
+
+                setTimeout(() => {
+                    switching = false;
+                }, 300);
+            }
+        });
+    });
+};
+</script>
+
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+
+</body>
+</html>
